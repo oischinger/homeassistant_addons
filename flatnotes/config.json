@@ -40,7 +40,7 @@
   "startup": "application",
   "upstream": "1.0",
   "url": "https://github.com/oischinger/homeassistant_addons/tree/main/flatnotes",
-  "version": "v5.5.5",
+  "version": "v5.5.6",
   "webui": "[PROTO:ssl]://[HOST]:[PORT:8080]",
   "init": false,
   "ingress": true,
