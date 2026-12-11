@@ -5,6 +5,8 @@ RUN apt update && apt install -y jq nginx
 
 COPY run.sh /
 COPY nginx-ingress.conf /etc/nginx/nginx-ingress.conf
+COPY homeassistant_auth.py /app/server/auth/homeassistant.py
+COPY auth_local_init.py /app/server/auth/local/__init__.py
 RUN chmod a+x /run.sh
 ENTRYPOINT [ "/run.sh" ]
 
