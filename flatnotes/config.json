@@ -40,11 +40,11 @@
   "startup": "application",
   "upstream": "1.0",
   "url": "https://github.com/oischinger/homeassistant_addons/tree/main/flatnotes",
-  "version": "v5.5.6",
+  "version": "v5.5.7",
   "webui": "[PROTO:ssl]://[HOST]:[PORT:8080]",
   "init": false,
   "ingress": true,
   "ingress_port": 8099,
   "panel_title": "Flatnotes",
-  "panel_icon": "mdi:notebook-edit"
+  "panel_icon": "mdi:notebook-edit-outline"
 }
