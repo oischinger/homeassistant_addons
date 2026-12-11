@@ -1,0 +1,33 @@
+name: Dumb Drop
+version: latest
+upstream: latest
+slug: dumbdrop
+description: >-
+  A stupid simple file upload application that provides a clean, modern interface for dragging and dropping files
+arch:
+  - amd64
+  - aarch64
+url: "https://github.com/oischinger/homeassistant_addons"
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: "Web Interface"
+map:
+  - type: media
+    read_only: false
+    path: /app/uploads
+environment:
+  UPLOAD_DIR: "/app/uploads/dumbdrop"
+legacy: true
+options:
+  SHOW_FILE_LIST: "false"
+  DUMBDROP_PIN: ""
+schema:
+  SHOW_FILE_LIST: "list(true|false)"
+  DUMBDROP_PIN: str
+image: dumbwareio/dumbdrop
+boot: auto
+startup: services
+webui: "[PROTO:ssl]://[HOST]:[PORT:3000]"
+ingress: true
+ingress_port: 3000

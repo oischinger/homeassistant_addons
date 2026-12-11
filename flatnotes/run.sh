@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+CONFIG_PATH=/data/options.json
+
+FLATNOTES_AUTH_TYPE=$(jq --raw-output '.FLATNOTES_AUTH_TYPE // "none"' "$CONFIG_PATH")
+export FLATNOTES_AUTH_TYPE
+
+FLATNOTES_USERNAME=$(jq --raw-output '.FLATNOTES_USERNAME // ""' "$CONFIG_PATH")
+export FLATNOTES_USERNAME
+
+FLATNOTES_PASSWORD=$(jq --raw-output '.FLATNOTES_PASSWORD // ""' "$CONFIG_PATH")
+export FLATNOTES_PASSWORD
+
+FLATNOTES_SECRET_KEY=$(jq --raw-output '.FLATNOTES_SECRET_KEY // ""' "$CONFIG_PATH")
+export FLATNOTES_SECRET_KEY
+
+FLATNOTES_SESSION_EXPIRY_DAYS=$(jq --raw-output '.FLATNOTES_SESSION_EXPIRY_DAYS // 30' "$CONFIG_PATH")
+export FLATNOTES_SESSION_EXPIRY_DAYS
+
+FLATNOTES_TOTP_KEY=$(jq --raw-output '.FLATNOTES_TOTP_KEY // ""' "$CONFIG_PATH")
+export FLATNOTES_TOTP_KEY
+
+nginx -c /etc/nginx/nginx-ingress.conf
+
+/entrypoint.sh
