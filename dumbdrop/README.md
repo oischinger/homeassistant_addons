@@ -11,6 +11,9 @@ the [DumbDrop Docker image](https://github.com/DumbWareio/DumbDrop).
 3. Open the add-on's Web UI. The upstream app's default credentials are
    `admin:admin`.
 
+The Home Assistant ingress panel is proxied to support its URL prefix. Direct
+Web UI access remains available on port 3000.
+
 Uploaded files are stored in `/media/dumbdrop/`.
 
 ## Configuration
