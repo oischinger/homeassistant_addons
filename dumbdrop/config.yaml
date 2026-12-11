@@ -1,5 +1,5 @@
 name: Dumb Drop
-version: "1.0.3"
+version: "1.0.4"
 upstream: latest
 slug: dumbdrop
 description: >-
@@ -31,4 +31,4 @@ webui: "[PROTO:ssl]://[HOST]:[PORT:3000]"
 ingress: true
 ingress_port: 3001
 panel_title: Dumb Drop
-panel_icon: mdi:tray-arrow-down
+panel_icon: mdi:upload-outline
