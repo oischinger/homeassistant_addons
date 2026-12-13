@@ -11,7 +11,7 @@ FROM node:24-alpine AS dependencies
 
 WORKDIR /app
 RUN npm init -y \
-    && npm install --omit=dev qrcode-generator@2.0.4 tesseract.js-core@7.0.0
+    && npm install --omit=dev hash-wasm@4.12.0 qrcode-generator@2.0.4 tesseract.js-core@7.0.0
 
 FROM node:24-alpine
 
@@ -21,6 +21,7 @@ WORKDIR /app
 COPY --from=source /source/cloud /app/cloud
 COPY --from=source /source/package.json /app/package.json
 COPY --from=dependencies /app/node_modules /app/node_modules
+RUN node -e "const fs=require('node:fs'); const file='/app/cloud/server.mjs'; const source=fs.readFileSync(file,'utf8'); const before=\"base-uri 'none'; frame-ancestors 'none'; form-action 'self'\"; if(source.split(before).length !== 2) throw new Error('Expected exactly one JotDrop web-app frame policy'); fs.writeFileSync(file, source.replace(before, \"base-uri 'none'; frame-ancestors 'self'; form-action 'self'\"));"
 COPY nginx-ingress.conf /etc/nginx/nginx-ingress.conf
 COPY nginx-proxy-location.conf /etc/nginx/nginx-proxy-location.conf
 COPY configure-nginx.js /configure-nginx.js
