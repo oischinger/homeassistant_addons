@@ -13,12 +13,14 @@ configurable directory under Home Assistant's `/media`.
 4. On first startup, use the one-time enrollment token printed in the add-on
    logs. Email verification codes are also written to the add-on logs.
 
-## Storage
+## Configuration
 
-On the add-on's **Configuration** tab, set **MEDIA_SUBDIR** to the directory
-name to use under `/media`. It defaults to `jotdrop`, so JotDrop data is stored
-in `/media/jotdrop`. Use a single directory name containing only letters,
-numbers, dots, underscores, or hyphens; do not include `/`.
+### Storage
+
+Set **MEDIA_SUBDIR** to the directory name to use under `/media`. It defaults
+to `jotdrop`, so JotDrop data is stored in `/media/jotdrop`. Use a single
+directory name containing only letters, numbers, dots, underscores, or
+hyphens; do not include `/`.
 
 JotDrop stores notes and image/file chunks encrypted in its SQLite database
 (`cloud.db`) in that directory. The generated server key is stored beside it.
@@ -28,8 +30,9 @@ SQLite write-ahead log, and server key there on startup.
 
 Back up the selected directory before removing the add-on.
 
-The web server is available through Home Assistant ingress only. This keeps
-JotDrop's local-only server behind Home Assistant's trusted proxy.
+JotDrop is available through the Home Assistant ingress panel. HTTPS and the
+Home Assistant OS certificate are handled by Home Assistant; no certificate
+paths need to be configured in the add-on.
 
 The add-on is based on
 [Diexar-Labs/jotdrop](https://github.com/Diexar-Labs/jotdrop).
