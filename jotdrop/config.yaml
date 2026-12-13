@@ -1,5 +1,5 @@
 name: JotDrop
-version: "0.1.0"
+version: "0.1.1"
 slug: jotdrop
 description: >-
   Self-hosted note cards with local SQLite storage, powered by JotDrop.
@@ -21,8 +21,8 @@ map:
     path: /ssl
 options:
   MEDIA_SUBDIR: jotdrop
-  SSL_CERTFILE: ""
-  SSL_KEYFILE: ""
+  SSL_CERTFILE: /ssl/fullchain.pem
+  SSL_KEYFILE: /ssl/privkey.pem
 schema:
   MEDIA_SUBDIR: str
   SSL_CERTFILE: str
