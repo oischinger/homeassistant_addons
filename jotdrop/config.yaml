@@ -1,5 +1,5 @@
 name: JotDrop
-version: "0.1.4"
+version: "0.1.5"
 slug: jotdrop
 description: >-
   Self-hosted note cards with local SQLite storage, powered by JotDrop.
@@ -31,7 +31,3 @@ ports:
   8443/tcp: 8443
 ports_description:
   8443/tcp: HTTPS Web interface
-ingress: true
-ingress_port: 8099
-panel_title: JotDrop
-panel_icon: mdi:notebook-edit-outline

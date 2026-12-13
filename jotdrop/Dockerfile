@@ -21,19 +21,17 @@ WORKDIR /app
 COPY --from=source /source/cloud /app/cloud
 COPY --from=source /source/package.json /app/package.json
 COPY --from=dependencies /app/node_modules /app/node_modules
-RUN node -e "const fs=require('node:fs'); const file='/app/cloud/server.mjs'; const source=fs.readFileSync(file,'utf8'); const before=\"base-uri 'none'; frame-ancestors 'none'; form-action 'self'\"; if(source.split(before).length !== 2) throw new Error('Expected exactly one JotDrop web-app frame policy'); fs.writeFileSync(file, source.replace(before, \"base-uri 'none'; frame-ancestors 'self'; form-action 'self'\")); const htmlFile='/app/cloud/web/index.html'; const html=fs.readFileSync(htmlFile,'utf8'); const importMapPath='\"/vendor/hash-wasm.mjs\"'; if(html.split(importMapPath).length !== 2) throw new Error('Expected exactly one JotDrop hash-wasm import-map entry'); fs.writeFileSync(htmlFile, html.replace(importMapPath, '\"./vendor/hash-wasm.mjs\"'));"
-COPY nginx-ingress.conf /etc/nginx/nginx-ingress.conf
+COPY nginx.conf /etc/nginx/nginx.conf
 COPY nginx-proxy-location.conf /etc/nginx/nginx-proxy-location.conf
 COPY configure-nginx.js /configure-nginx.js
 COPY run.sh /run.sh
 
 RUN chmod a+x /run.sh \
     && touch /etc/nginx/direct-ssl.conf \
-    && nginx -t -c /etc/nginx/nginx-ingress.conf
+    && nginx -t -c /etc/nginx/nginx.conf
 
 ENV JOTDROP_CLOUD_PORT=8787
 
-EXPOSE 8099
-
+EXPOSE 8443
 ENTRYPOINT ["/run.sh"]
 CMD ["node", "/app/cloud/server.mjs"]

@@ -9,7 +9,8 @@ configurable directory under Home Assistant's `/media`.
 1. Add `https://github.com/oischinger/homeassistant_addons` to your Home
    Assistant add-on repositories.
 2. Install **JotDrop** from the add-on store and start it.
-3. Open JotDrop from the Home Assistant sidebar panel.
+3. Open the add-on's **Web interface** link, or visit
+   `https://<home-assistant-address>:8443`.
 4. On first startup, use the one-time enrollment token printed in the add-on
    logs. Email verification codes are also written to the add-on logs.
 
@@ -37,13 +38,13 @@ The defaults use Home Assistant's common certificate paths:
 - **SSL_CERTFILE**: `/ssl/fullchain.pem`
 - **SSL_KEYFILE**: `/ssl/privkey.pem`
 
-The add-on maps `/ssl` read-only and serves HTTPS on port `8443`. If your
-certificate uses different filenames, change both paths in the add-on
-configuration. The certificate and key must exist and be readable when the
-add-on starts. To disable direct HTTPS, clear both options; Home Assistant
-ingress remains available and continues to use Home Assistant's own HTTPS
-certificate. Restart the add-on after changing the paths or renewing the
-certificate.
+The add-on maps `/ssl` read-only and serves HTTPS on port `8443`. A readable
+certificate and key are required when the add-on starts. If your certificate
+uses different filenames, change both paths in the add-on configuration.
+Restart the add-on after changing the paths or renewing the certificate.
+
+Ingress is not supported. Use a certificate trusted by your browser for the
+address you use to open the add-on.
 
 The add-on is based on
 [Diexar-Labs/jotdrop](https://github.com/Diexar-Labs/jotdrop).
