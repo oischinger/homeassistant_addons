@@ -16,10 +16,21 @@ map:
   - type: media
     read_only: false
     path: /media
+  - type: ssl
+    read_only: true
+    path: /ssl
 options:
   MEDIA_SUBDIR: jotdrop
+  SSL_CERTFILE: ""
+  SSL_KEYFILE: ""
 schema:
   MEDIA_SUBDIR: str
+  SSL_CERTFILE: str
+  SSL_KEYFILE: str
+ports:
+  8443/tcp: 8443
+ports_description:
+  8443/tcp: HTTPS Web interface
 ingress: true
 ingress_port: 8099
 panel_title: JotDrop

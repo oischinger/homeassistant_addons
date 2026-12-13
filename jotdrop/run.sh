@@ -37,5 +37,6 @@ fi
 chmod 600 "$MEDIA_DATA_DIR/server.key"
 export JOTDROP_CLOUD_SERVER_KEY="$(cat "$MEDIA_DATA_DIR/server.key")"
 
+node /configure-nginx.js
 nginx -c /etc/nginx/nginx-ingress.conf
 exec "$@"

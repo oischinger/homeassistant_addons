@@ -22,9 +22,12 @@ COPY --from=source /source/cloud /app/cloud
 COPY --from=source /source/package.json /app/package.json
 COPY --from=dependencies /app/node_modules /app/node_modules
 COPY nginx-ingress.conf /etc/nginx/nginx-ingress.conf
+COPY nginx-proxy-location.conf /etc/nginx/nginx-proxy-location.conf
+COPY configure-nginx.js /configure-nginx.js
 COPY run.sh /run.sh
 
 RUN chmod a+x /run.sh \
+    && touch /etc/nginx/direct-ssl.conf \
     && nginx -t -c /etc/nginx/nginx-ingress.conf
 
 ENV JOTDROP_CLOUD_PORT=8787

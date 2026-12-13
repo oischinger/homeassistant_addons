@@ -30,9 +30,20 @@ SQLite write-ahead log, and server key there on startup.
 
 Back up the selected directory before removing the add-on.
 
-JotDrop is available through the Home Assistant ingress panel. HTTPS and the
-Home Assistant OS certificate are handled by Home Assistant; no certificate
-paths need to be configured in the add-on.
+### Direct HTTPS access
+
+To access JotDrop directly over HTTPS, configure both **SSL_CERTFILE** and
+**SSL_KEYFILE** with the certificate chain and private-key file paths under
+Home Assistant OS's `/ssl` directory. For example:
+
+- `SSL_CERTFILE`: `/ssl/fullchain.pem`
+- `SSL_KEYFILE`: `/ssl/privkey.pem`
+
+The add-on maps `/ssl` read-only and serves HTTPS on port `8443`. Leave both
+options empty to disable direct access; Home Assistant ingress remains
+available and continues to use Home Assistant's own HTTPS certificate.
+Certificate files must be readable by the add-on. Restart the add-on after
+changing the paths or renewing the certificate.
 
 The add-on is based on
 [Diexar-Labs/jotdrop](https://github.com/Diexar-Labs/jotdrop).
