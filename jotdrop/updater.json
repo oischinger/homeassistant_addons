@@ -1,0 +1,10 @@
+{
+  "github_fulltag": "true",
+  "last_update": "2026-12-13",
+  "github_beta": "false",
+  "repository": "oischinger/homeassistant_addons",
+  "slug": "jotdrop",
+  "source": "github",
+  "upstream_repo": "Diexar-Labs/jotdrop",
+  "upstream_version": "v0.28.98"
+}

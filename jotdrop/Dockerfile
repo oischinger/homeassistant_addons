@@ -1,0 +1,35 @@
+FROM alpine:3.22 AS source
+
+ARG JOTDROP_VERSION=v0.28.98
+
+RUN apk add --no-cache ca-certificates curl tar
+RUN mkdir -p /source \
+    && curl -fsSL "https://github.com/Diexar-Labs/jotdrop/archive/refs/tags/${JOTDROP_VERSION}.tar.gz" -o /tmp/jotdrop.tar.gz \
+    && tar -xzf /tmp/jotdrop.tar.gz --strip-components=1 -C /source
+
+FROM node:24-alpine AS dependencies
+
+WORKDIR /app
+RUN npm init -y \
+    && npm install --omit=dev qrcode-generator@2.0.4 tesseract.js-core@7.0.0
+
+FROM node:24-alpine
+
+RUN apk add --no-cache nginx
+
+WORKDIR /app
+COPY --from=source /source/cloud /app/cloud
+COPY --from=source /source/package.json /app/package.json
+COPY --from=dependencies /app/node_modules /app/node_modules
+COPY nginx-ingress.conf /etc/nginx/nginx-ingress.conf
+COPY run.sh /run.sh
+
+RUN chmod a+x /run.sh \
+    && nginx -t -c /etc/nginx/nginx-ingress.conf
+
+ENV JOTDROP_CLOUD_PORT=8787
+
+EXPOSE 8099
+
+ENTRYPOINT ["/run.sh"]
+CMD ["node", "/app/cloud/server.mjs"]

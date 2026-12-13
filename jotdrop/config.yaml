@@ -1,0 +1,26 @@
+name: JotDrop
+version: "0.1.0"
+slug: jotdrop
+description: >-
+  Self-hosted note cards with local SQLite storage, powered by JotDrop.
+url: "https://github.com/oischinger/homeassistant_addons/tree/main/jotdrop"
+upstream: "v0.28.98"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: application
+boot: auto
+init: false
+map:
+  - type: media
+    read_only: false
+    path: /media
+options:
+  MEDIA_SUBDIR: jotdrop
+schema:
+  MEDIA_SUBDIR: str
+ingress: true
+ingress_port: 8099
+panel_title: JotDrop
+panel_icon: mdi:notebook-edit-outline
