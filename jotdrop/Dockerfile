@@ -1,6 +1,6 @@
 FROM alpine:3.22 AS source
 
-ARG JOTDROP_VERSION=v0.28.98
+ARG JOTDROP_VERSION=v0.28.100
 
 RUN apk add --no-cache ca-certificates curl tar
 RUN mkdir -p /source \

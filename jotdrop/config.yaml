@@ -1,10 +1,10 @@
 name: JotDrop
-version: "0.1.5"
+version: "0.1.6"
 slug: jotdrop
 description: >-
   Self-hosted note cards with local SQLite storage, powered by JotDrop.
 url: "https://github.com/oischinger/homeassistant_addons/tree/main/jotdrop"
-upstream: "v0.28.98"
+upstream: "v0.28.100"
 arch:
   - amd64
   - aarch64
